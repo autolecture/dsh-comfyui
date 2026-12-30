@@ -48,6 +48,8 @@ dsh plugin --profile web add "github:autolecture/dsh-comfyui#v0.2.0"
 
 说一句「帮我装 ComfyUI」。助手先告诉你要下载多大，DSH 弹卡片请你点允许，然后在后台下载。下载断了会接着下，每个文件都核对固定的 SHA-256。装好以后，直接说要画什么。
 
+> **0.2.0 新加的：** 用这个插件在后台启动 ComfyUI、出图，我们真跑通过；从下载到装好的整个过程，还没有在真的电脑上走完一遍。卡住了请[提一个 Issue](https://github.com/autolecture/dsh-comfyui/issues/new)，写上看到的提示和显卡型号。
+
 | 会下载 | 大小 | 许可 |
 |---|---|---|
 | ComfyUI v0.50.0，官方的 Windows 包，自带 Python | 2.0 GB，解开 4.5 GB | GPL-3.0；里面的各部分按自己的许可 |
@@ -89,6 +91,6 @@ dsh plugin --profile web add "github:autolecture/dsh-comfyui#v0.2.0"
 
 没有面板、工作流库和节点编辑器。想要这些，可以看 [dsh-comfyui](https://github.com/fandc520/dsh-comfyui)。它只认 API 格式，不认编辑器自己保存的工作流格式。
 
-在 Windows、ComfyUI 0.13.0 上测过。[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。不是 ComfyUI 或 DeepSeek 的官方产品。
+在 Windows、ComfyUI 0.13.0 上测过。有问题请[提 Issue](https://github.com/autolecture/dsh-comfyui/issues)。[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。不是 ComfyUI 或 DeepSeek 的官方产品。
 
 形象、标志和横幅 © 2026 AutoLecture，保留所有权利，不在 MIT 许可之内，[可以怎么用看这里](https://github.com/autolecture/dsh-hand-drawn-theme/blob/main/art/LICENSE.md)。

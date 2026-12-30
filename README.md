@@ -48,6 +48,8 @@ It needs no custom node, and it changes nothing in ComfyUI's settings.
 
 Say: “Install ComfyUI for me”. The assistant tells you the size, DSH asks you to allow it, and the download runs in the background. An interrupted download goes on where it stopped, and every file is checked against a fixed SHA-256. Then ask for a picture.
 
+> **New in 0.2.0:** we have run ComfyUI without a window through this plugin and made pictures with it, but have not yet done the whole download and installation on a real computer. If it gets stuck, please [open an issue](https://github.com/autolecture/dsh-comfyui/issues/new) with the message you see and the name of your graphics card.
+
 | It downloads | Size | Licence |
 |---|---|---|
 | ComfyUI v0.50.0, the official package for Windows, with its own Python | 2.0 GB, 4.5 GB unpacked | GPL-3.0; the parts inside keep their own |
@@ -89,6 +91,6 @@ Files with the same name are never overwritten.
 
 It has no panel, no workflow library and no node editor. If you want those, look at [dsh-comfyui](https://github.com/fandc520/dsh-comfyui). It only reads the API format, not the editor's own workflow format.
 
-Tested on Windows with ComfyUI 0.13.0. Made by [AutoLecture](https://autolecture.ai), [MIT licence](LICENSE); what it uses is listed in [THIRD_PARTY.md](THIRD_PARTY.md). Not an official ComfyUI or DeepSeek product.
+Tested on Windows with ComfyUI 0.13.0. Something wrong? [Open an issue](https://github.com/autolecture/dsh-comfyui/issues). Made by [AutoLecture](https://autolecture.ai), [MIT licence](LICENSE); what it uses is listed in [THIRD_PARTY.md](THIRD_PARTY.md). Not an official ComfyUI or DeepSeek product.
 
 The characters, the logo and the banners are © 2026 AutoLecture, all rights reserved, and not under the MIT licence; [what you may do with them](https://github.com/autolecture/dsh-hand-drawn-theme/blob/main/art/LICENSE.md).
