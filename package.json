@@ -1,7 +1,7 @@
 {
   "name": "@autolecture/dsh-comfyui",
-  "version": "0.1.0",
-  "description": "Use your own ComfyUI from DSH: look up models and nodes, run API-format workflows, follow and cancel them, and get the pictures and videos in your working folder and in the conversation.",
+  "version": "0.2.0",
+  "description": "ComfyUI from a DSH conversation: connects to the ComfyUI you have, or installs one that runs without a window. Look up models and nodes, run API-format workflows, follow and cancel them, and get the pictures and videos in your working folder and in the conversation.",
   "type": "module",
   "license": "MIT",
   "author": "AutoLecture",
@@ -14,7 +14,7 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["index.js", "comfy.js", "files.js", "client.js", "cordis.patch.yml", "locale/*.json"],
+  "files": ["index.js", "comfy.js", "own.js", "install.js", "downloads.json", "starter.json", "files.js", "client.js", "cordis.patch.yml", "locale/*.json"],
   "scripts": { "test": "node --test \"test/*.test.js\"" },
   "engines": { "node": ">=24", "dsh": ">=0.4.0-rc.1 <0.5.0" },
   "dsh": {
@@ -36,11 +36,13 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",
     "@deepseek-ai/dsh-error": ">=0.4.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.4.0-rc.1 <0.5.0",
     "@deepseek-ai/dsh-tools": ">=0.4.0-rc.1 <0.5.0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",
     "@deepseek-ai/dsh-error": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.1",
     "@deepseek-ai/dsh-tools": "0.4.0-rc.1"
   }
 }

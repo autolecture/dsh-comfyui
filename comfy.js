@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { HarnessError } from '@deepseek-ai/dsh-error'
 
-/** `code` is COMFYUI_UNREACHABLE, COMFYUI_BAD_WORKFLOW, COMFYUI_FAILED, COMFYUI_NOT_FOUND or COMFYUI_ERROR. */
+/** `code` is COMFYUI_UNREACHABLE, COMFYUI_BAD_WORKFLOW, COMFYUI_FAILED, COMFYUI_NOT_FOUND, COMFYUI_ERROR, or from installing one COMFYUI_UNSUPPORTED, COMFYUI_NO_SPACE, COMFYUI_DOWNLOAD_FAILED, COMFYUI_START_FAILED. */
 export class ComfyError extends HarnessError {
   constructor(message, code, options) { super(message, code, options); this.name = 'ComfyError' }
 }
@@ -47,7 +47,7 @@ export class Comfy {
     let res
     try { res = await fetch(base + path, { ...init, signal }) } catch (error) {
       signal?.throwIfAborted()
-      throw new ComfyError(`ComfyUI does not answer at ${base}. Tell the user: open ComfyUI and wait until its canvas shows, then try again. If it is open, its address is different: ComfyUI shows it when it starts (often port 8188, or 8000 for the desktop app), and it is set in Plugins > ComfyUI by AutoLecture.`, 'COMFYUI_UNREACHABLE', { cause: error })
+      throw new ComfyError(`ComfyUI does not answer at ${base}. Ask the user whether they have ComfyUI. If they do: open ComfyUI and wait until its canvas shows, then try again. If it is open, its address is different: ComfyUI shows it when it starts (often port 8188, or 8000 for the desktop app), and it is set in Plugins > ComfyUI by AutoLecture. If they have none: comfyui_setup can install one for them.`, 'COMFYUI_UNREACHABLE', { cause: error })
     }
     return res
   }

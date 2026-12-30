@@ -1,0 +1,17 @@
+{
+  "prompt": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["text_encoder", 0], "text": "a red bicycle in the rain" } },
+  "width": { "class_type": "PrimitiveInt", "inputs": { "value": 1024 } },
+  "height": { "class_type": "PrimitiveInt", "inputs": { "value": 1024 } },
+  "seed": { "class_type": "RandomNoise", "inputs": { "noise_seed": 1 } },
+  "model": { "class_type": "UNETLoader", "inputs": { "unet_name": "flux-2-klein-4b-fp8.safetensors", "weight_dtype": "default" } },
+  "text_encoder": { "class_type": "CLIPLoader", "inputs": { "clip_name": "qwen_3_4b_fp4_flux2.safetensors", "type": "flux2", "device": "default" } },
+  "vae": { "class_type": "VAELoader", "inputs": { "vae_name": "flux2-vae.safetensors" } },
+  "nothing": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["prompt", 0] } },
+  "guider": { "class_type": "CFGGuider", "inputs": { "model": ["model", 0], "positive": ["prompt", 0], "negative": ["nothing", 0], "cfg": 1 } },
+  "sampler": { "class_type": "KSamplerSelect", "inputs": { "sampler_name": "euler" } },
+  "steps": { "class_type": "Flux2Scheduler", "inputs": { "steps": 4, "width": ["width", 0], "height": ["height", 0] } },
+  "canvas": { "class_type": "EmptyFlux2LatentImage", "inputs": { "width": ["width", 0], "height": ["height", 0], "batch_size": 1 } },
+  "draw": { "class_type": "SamplerCustomAdvanced", "inputs": { "noise": ["seed", 0], "guider": ["guider", 0], "sampler": ["sampler", 0], "sigmas": ["steps", 0], "latent_image": ["canvas", 0] } },
+  "picture": { "class_type": "VAEDecode", "inputs": { "samples": ["draw", 0], "vae": ["vae", 0] } },
+  "save": { "class_type": "SaveImage", "inputs": { "images": ["picture", 0], "filename_prefix": "comfyui" } }
+}

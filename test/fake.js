@@ -6,7 +6,7 @@ export const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAA
 export const WORKFLOW = { 1: { class_type: 'EmptyImage', inputs: { width: 64, height: 64, batch_size: 1, color: 0 } }, 2: { class_type: 'SaveImage', inputs: { images: ['1', 0], filename_prefix: 'test' } } }
 
 /** Jobs stay in the queue until the test calls `end(id)`; `auto` ends them at once. */
-export async function fakeComfy({ auto = false, files = [{ filename: 'test_00001_.png', subfolder: '', type: 'output' }] } = {}) {
+export async function fakeComfy({ auto = false, port = 0, files = [{ filename: 'test_00001_.png', subfolder: '', type: 'output' }] } = {}) {
   const queue = [], history = {}, uploads = [], sockets = new Set(), seen = []
   let count = 0
   const tell = (type, data) => {
@@ -51,6 +51,6 @@ export async function fakeComfy({ auto = false, files = [{ filename: 'test_00001
     socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`)
     sockets.add(socket); socket.on('error', () => {}).on('close', () => sockets.delete(socket)).on('data', () => socket.end())
   })
-  await new Promise(ok => server.listen(0, '127.0.0.1', ok))
+  await new Promise(ok => server.listen(port, '127.0.0.1', ok))
   return { url: `http://127.0.0.1:${server.address().port}`, queue, uploads, seen, tell, end, close: () => { for (const s of sockets) s.destroy(); server.closeAllConnections(); return new Promise(ok => server.close(ok)) } }
 }
