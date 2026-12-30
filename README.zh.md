@@ -1,8 +1,14 @@
-# ComfyUI（AutoLecture）
+<div align="center">
 
-[English](README.md) | 中文
+<img src="docs/banner.zh.webp" alt="说一句话，用你的 ComfyUI" width="100%">
+
+# DSH 的 ComfyUI 插件
 
 让 DSH 助手用你自己的 ComfyUI：查你有哪些模型和节点，填好工作流，跑起来，告诉你做到哪了，再把结果存进工作文件夹、显示在对话里。
+
+[English](README.md) · **中文** · [更多插件](https://github.com/autolecture/dsh-plugins/blob/main/README.zh.md)
+
+</div>
 
 ## 安装
 
@@ -12,11 +18,16 @@
 github:autolecture/dsh-comfyui#v0.1.0
 ```
 
-或者用命令行（桌面版只能用上面的办法），装完重启 DSH：
+<details>
+<summary>用命令行装（桌面版只能用上面的办法）</summary>
+
+装完重启 DSH：
 
 ```sh
 dsh plugin --profile web add "github:autolecture/dsh-comfyui#v0.1.0"
 ```
+
+</details>
 
 打开 ComfyUI。如果它的地址不是 `http://127.0.0.1:8188`，在「插件 > ComfyUI（AutoLecture）」里改，再点「测试连接」。
 
@@ -48,4 +59,6 @@ dsh plugin --profile web add "github:autolecture/dsh-comfyui#v0.1.0"
 
 没有面板、工作流库和节点编辑器。想要这些，可以看 [dsh-comfyui](https://github.com/fandc520/dsh-comfyui)。它只认 API 格式，不认编辑器自己保存的工作流格式。
 
-在 Windows、ComfyUI 0.13.0 上测过。[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。[我们的其他 DSH 插件](https://github.com/autolecture/dsh-plugins)。不是 ComfyUI 或 DeepSeek 的官方产品。
+在 Windows、ComfyUI 0.13.0 上测过。[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。不是 ComfyUI 或 DeepSeek 的官方产品。
+
+形象、标志和横幅 © 2026 AutoLecture，保留所有权利，不在 MIT 许可之内，[可以怎么用看这里](https://github.com/autolecture/dsh-hand-drawn-theme/blob/main/art/LICENSE.md)。
