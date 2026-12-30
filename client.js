@@ -13,7 +13,7 @@ window.__ModuleLoader__.load({ id: '@autolecture/dsh-comfyui', factory(require) 
       address: 'ComfyUI 地址', addressHint: 'ComfyUI 启动时显示的那个地址。', test: '测试连接', testing: '正在测试…', saveFirst: '请先保存新地址。', connected: '已连上 ComfyUI', unreachable: '连不上 ComfyUI。请先打开 ComfyUI，等画布出来，再核对上面的地址和 ComfyUI 启动时显示的是不是同一个。' },
   }
 
-  // ↓ the same in both plugins of this repository (test/same.test.js)
+  // ↓ the same in autolecture/dsh-stable-diffusion: change both
   /** One saved file. DSH hands over the bytes, so this also works on a page opened from another computer. */
   function Made({ file, sessionId, readBytes, openFile, t }) {
     const [url, setUrl] = useState('')
